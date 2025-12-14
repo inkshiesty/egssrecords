@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingia - EGGS Attendance System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-box">
+      <div class="login-header">
+        <h1>📚 EGSS</h1>
+        <h2>Teacher's Class Attendance Records</h2>
+        <p class="subtitle">Enter Details</p>
+      </div>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="input-group">
+          <label for="username">👤 Username</label>
+          <input type="text" id="username" name="username" placeholder="Enter Username" required>
+        </div>
+        <div class="input-group">
+          <label for="password">🔒 Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter Password" required>
+        </div>
+        <div class="input-group">
+          <label for="userType">👥 Type of User</label>
+          <select id="userType" name="userType" required style="width: 100%; padding: 15px; border: 2px solid #e9ecef; border-radius: 10px; font-size: 1em; font-family: inherit;">
+            <option value="">-- Choose the User Type --</option>
+            <option value="admin">👨‍💼 Administrator (Admin)</option>
+            <option value="user">👤 Regular User</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-login">Login</button>
+        <div class="login-footer">
+          <p>Forgot Password? <a href="#">Contact Admin</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script>
+    function handleLogin(event) {
+      // #region agent log
+      fetch('http://127.0.0.1:7242/ingest/a29eaf8f-64f0-4a02-bb09-44ddd1c6e27c',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'index.html:34',message:'Login attempt started',data:{timestamp:Date.now()},timestamp:Date.now(),sessionId:'debug-session'})}).catch(()=>{});
+      // #endregion
+      
+      event.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const userType = document.getElementById('userType').value;
+      
+      // #region agent log
+      fetch('http://127.0.0.1:7242/ingest/a29eaf8f-64f0-4a02-bb09-44ddd1c6e27c',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'index.html:42',message:'Login form values',data:{username,userType,hasPassword:!!password},timestamp:Date.now(),sessionId:'debug-session'})}).catch(()=>{});
+      // #endregion
+      
+      // Simple validation
+      if (username && password && userType) {
+        localStorage.setItem('teacherUsername', username);
+        localStorage.setItem('userType', userType);
+        
+        // #region agent log
+        fetch('http://127.0.0.1:7242/ingest/a29eaf8f-64f0-4a02-bb09-44ddd1c6e27c',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'index.html:50',message:'User type stored, redirecting',data:{username,userType},timestamp:Date.now(),sessionId:'debug-session'})}).catch(()=>{});
+        // #endregion
+        
+        // Redirect based on user type
+        if (userType === 'admin') {
+          window.location.href = 'admin.html';
+        } else {
+          window.location.href = 'dashboard.html';
+        }
+      } else {
+        // #region agent log
+        fetch('http://127.0.0.1:7242/ingest/a29eaf8f-64f0-4a02-bb09-44ddd1c6e27c',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'index.html:59',message:'Login validation failed',data:{username:!!username,password:!!password,userType:!!userType},timestamp:Date.now(),sessionId:'debug-session'})}).catch(()=>{});
+        // #endregion
+        alert('⚠️ Please enter all the details (Username, Password, and The type of User)!');
+      }
+    }
+  </script>
+</body>
+</html>

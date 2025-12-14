@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - EGGS Attendance System</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid white;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .nav-btn:hover {
+      background: white;
+      color: #667eea;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .filters-section {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+
+    .filters-title {
+      font-size: 1.5em;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      padding: 12px 24px;
+      border: 2px solid #667eea;
+      background: white;
+      color: #667eea;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .date-range {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .date-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .date-input-group label {
+      font-weight: 500;
+      color: #495057;
+      font-size: 0.9em;
+    }
+
+    .date-input-group input {
+      padding: 10px;
+      border: 2px solid #dee2e6;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+
+    .date-input-group input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .export-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      min-width: 150px;
+    }
+
+    .stat-card .label {
+      font-size: 0.9em;
+      opacity: 0.9;
+      margin-bottom: 5px;
+    }
+
+    .stat-card .value {
+      font-size: 1.8em;
+      font-weight: bold;
+    }
+
+    .btn-export {
+      padding: 12px 30px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1em;
+      transition: all 0.3s ease;
+    }
+
+    .btn-export:hover {
+      background: #218838;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+    }
+
+    .records-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .records-table thead {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .records-table th {
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .records-table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .records-table tbody tr:hover {
+      background: #f8f9fa;
+    }
+
+    .records-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .class-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      background: #667eea;
+      color: white;
+      border-radius: 20px;
+      font-size: 0.85em;
+      margin: 2px;
+    }
+
+    .no-records {
+      text-align: center;
+      padding: 40px;
+      color: #6c757d;
+      font-size: 1.1em;
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .filter-buttons {
+        justify-content: center;
+      }
+
+      .date-range {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .export-section {
+        flex-direction: column;
+      }
+
+      .stats {
+        justify-content: center;
+      }
+
+      .records-table {
+        font-size: 0.85em;
+      }
+
+      .records-table th,
+      .records-table td {
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>👨‍💼 Admin Dashboard</h1>
+        <p>Class Attendance Records - EGGS</p>
+      </div>
+      <div class="nav-buttons">
+        <a href="dashboard.html" class="nav-btn">📊 Dashboard</a>
+        <a href="index.html" class="nav-btn">🚪 Logout</a>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="filters-section">
+        <h2 class="filters-title">🔍 Select period</h2>
+        <div class="filter-buttons">
+          <button class="filter-btn active" onclick="setFilter('daily')">📅 Daily</button>
+          <button class="filter-btn" onclick="setFilter('weekly')">📆 Weekly</button>
+          <button class="filter-btn" onclick="setFilter('monthly')">📅 Monthly</button>
+          <button class="filter-btn" onclick="setFilter('yearly')">📆 Yearly</button>
+          <button class="filter-btn" onclick="setFilter('custom')">🔧 Custom</button>
+        </div>
+        <div class="date-range" id="dateRange" style="display: none;">
+          <div class="date-input-group">
+            <label>Start Date:</label>
+            <input type="date" id="startDate">
+          </div>
+          <div class="date-input-group">
+            <label>Till Date:</label>
+            <input type="date" id="endDate">
+          </div>
+          <button class="filter-btn" onclick="applyCustomFilter()" style="align-self: flex-end; margin-top: 20px;">
+            Apply
+          </button>
+        </div>
+      </div>
+
+      <div class="export-section">
+        <div class="stats" id="stats">
+          <div class="stat-card">
+            <div class="label">Total Records</div>
+            <div class="value" id="totalRecords">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Classes</div>
+            <div class="value" id="totalClasses">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Lessons</div>
+            <div class="value" id="totalLessons">0</div>
+          </div>
+        </div>
+        <button class="btn-export" onclick="exportToCSV()">📥 Export CSV</button>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Class</th>
+              <th>Subject</th>
+              <th>Teacher</th>
+              <th>Time Period</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody">
+            <tr>
+              <td colspan="6" class="no-records">No records found. Attendance Records will show here.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentFilter = 'daily';
+    let filteredRecords = [];
+
+    // Load and display records
+    function loadRecords() {
+      const allRecords = JSON.parse(localStorage.getItem('attendanceRecords') || '[]');
+      applyFilter(allRecords);
+    }
+
+    // Apply filter based on current selection
+    function applyFilter(records) {
+      const now = new Date();
+      let startDate, endDate;
+
+      switch(currentFilter) {
+        case 'daily':
+          startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+          break;
+        case 'weekly':
+          const dayOfWeek = now.getDay();
+          const diff = now.getDate() - dayOfWeek;
+          startDate = new Date(now.getFullYear(), now.getMonth(), diff);
+          endDate = new Date(now.getFullYear(), now.getMonth(), diff + 6, 23, 59, 59);
+          break;
+        case 'monthly':
+          startDate = new Date(now.getFullYear(), now.getMonth(), 1);
+          endDate = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+          break;
+        case 'yearly':
+          startDate = new Date(now.getFullYear(), 0, 1);
+          endDate = new Date(now.getFullYear(), 11, 31, 23, 59, 59);
+          break;
+        case 'custom':
+          const startInput = document.getElementById('startDate').value;
+          const endInput = document.getElementById('endDate').value;
+          if (startInput && endInput) {
+            startDate = new Date(startInput);
+            endDate = new Date(endInput);
+            endDate.setHours(23, 59, 59);
+          } else {
+            filteredRecords = [];
+            displayRecords();
+            return;
+          }
+          break;
+        default:
+          filteredRecords = records;
+          displayRecords();
+          return;
+      }
+
+      filteredRecords = records.filter(record => {
+        const recordDate = new Date(record.date);
+        return recordDate >= startDate && recordDate <= endDate;
+      });
+
+      displayRecords();
+    }
+
+    // Set filter type
+    function setFilter(filterType) {
+      currentFilter = filterType;
+      
+      // Update button states
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+
+      // Show/hide custom date range
+      const dateRange = document.getElementById('dateRange');
+      if (filterType === 'custom') {
+        dateRange.style.display = 'flex';
+        // Set default dates
+        const today = new Date();
+        const lastWeek = new Date(today);
+        lastWeek.setDate(today.getDate() - 7);
+        document.getElementById('startDate').value = formatDateInput(lastWeek);
+        document.getElementById('endDate').value = formatDateInput(today);
+      } else {
+        dateRange.style.display = 'none';
+        loadRecords();
+      }
+    }
+
+    // Apply custom filter
+    function applyCustomFilter() {
+      loadRecords();
+    }
+
+    // Format date for input
+    function formatDateInput(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    // Display records in table
+    function displayRecords() {
+      const tbody = document.getElementById('recordsTableBody');
+      
+      if (filteredRecords.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="no-records">
+              No records were found for this period.
+            </td>
+          </tr>
+        `;
+        updateStats(0, 0, 0);
+        return;
+      }
+
+      tbody.innerHTML = filteredRecords.map(record => {
+        const date = new Date(record.date);
+        const dateStr = date.toLocaleDateString('sw-TZ', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+        const timeStr = date.toLocaleTimeString('sw-TZ', {
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+
+        const classesHtml = record.classes.map(cls => 
+          `<span class="class-badge">${cls}</span>`
+        ).join('');
+        const subject = record.subject || 'Not Specified';
+
+        return `
+          <tr>
+            <td>${dateStr}</td>
+            <td>${record.timeSlot || timeStr}</td>
+            <td>${classesHtml}</td>
+            <td>${subject}</td>
+            <td>${record.teacher || 'N/A'}</td>
+            <td>40 Minutes</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Update statistics
+      const uniqueClasses = new Set();
+      filteredRecords.forEach(record => {
+        record.classes.forEach(cls => uniqueClasses.add(cls));
+      });
+      updateStats(filteredRecords.length, uniqueClasses.size, filteredRecords.length);
+    }
+
+    // Update statistics
+    function updateStats(totalRecords, totalClasses, totalLessons) {
+      document.getElementById('totalRecords').textContent = totalRecords;
+      document.getElementById('totalClasses').textContent = totalClasses;
+      document.getElementById('totalLessons').textContent = totalLessons;
+    }
+
+    // Export to CSV
+    function exportToCSV() {
+      if (filteredRecords.length === 0) {
+        alert('⚠️ No records to export!');
+        return;
+      }
+
+      // Create CSV content
+      let csv = 'Date,Time,Class,Subject,Teacher,Duration\n';
+
+      filteredRecords.forEach(record => {
+        const date = new Date(record.date);
+        const dateStr = date.toLocaleDateString('en-US');
+        const timeStr = record.timeSlot || date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        const classesStr = record.classes.join('; ');
+        const subject = record.subject || 'Not Specified';
+        const teacher = record.teacher || 'N/A';
+
+        csv += `"${dateStr}","${timeStr}","${classesStr}","${subject}","${teacher}","40 minutes"\n`;
+      });
+      
+      // #region agent log
+      fetch('http://127.0.0.1:7242/ingest/a29eaf8f-64f0-4a02-bb09-44ddd1c6e27c',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'admin.html:523',message:'CSV export with subject',data:{recordsCount:filteredRecords.length},timestamp:Date.now(),sessionId:'debug-session'})}).catch(()=>{});
+      // #endregion
+
+      // Create download link
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      
+      const filterName = {
+        'daily': 'Daily',
+        'weekly': 'Weekly',
+        'monthly': 'Monthly',
+        'yearly': 'Yearly',
+        'custom': 'Custom'
+      }[currentFilter] || 'Record';
+
+      const today = new Date();
+      const dateStr = formatDateInput(today);
+      link.setAttribute('href', url);
+      link.setAttribute('download', `Record_Attendance_${filterName}_${dateStr}.csv`);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      alert(`✅ CSV file exported successfully!`);
+    }
+
+    // Initialize
+    window.onload = function() {
+      loadRecords();
+    };
+  </script>
+</body>
+</html>
